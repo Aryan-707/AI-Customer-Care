@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: ai-customer-support
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_REFRESH_TOKEN
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: CLASSIFIER_MODEL
+        value: google:gemini-3.1-flash-lite
+      - key: AGENT_MODEL
+        value: google:gemini-3.8-flash
+      - key: POLL_INTERVAL_SECONDS
+        value: "600"
+      - key: DASHBOARD_USERNAME
+        value: admin
+      - key: DASHBOARD_PASSWORD
+        sync: false
+      - key: PYDANTIC_AI_NO_BANNER
+        value: "1"
